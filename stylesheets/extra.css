@@ -620,3 +620,13 @@
   [data-md-color-scheme="slate"] .md-typeset .ref-tag {
     color: var(--md-typeset-a-color);
   }
+
+/* team: four columns as on the Ovenbird site, also when there are fewer people */
+  .grid-authors {
+    grid-template-columns: repeat(auto-fill, minmax(max(11em, 22%), 1fr)) !important;
+  }
+
+/* dark mode: lighter outline button */
+  [data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary, :focus, :hover) {
+    color: var(--md-typeset-a-color);
+  }
