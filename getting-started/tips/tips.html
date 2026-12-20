@@ -608,6 +608,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Tips
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="tips.html" class="md-nav__link md-nav__link--active">
         
   
@@ -619,6 +632,79 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#polyframe-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      PolyFrame UI
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#draw-good-force-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      Draw good force diagrams
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#select-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Select elements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-something-looks-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      When something looks wrong
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learn-polyframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Learn PolyFrame
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grasshopper-tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grasshopper tips
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3761,10 +3847,42 @@
 
 
 <h1 id="tips">Tips<a class="headerlink" href="#tips" title="Permanent link">&para;</a></h1>
-<div class="admonition note">
-<p class="admonition-title">Under construction</p>
-<p>This page will be added soon.</p>
-</div>
+<h2 id="polyframe-ui">PolyFrame UI<a class="headerlink" href="#polyframe-ui" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Every component and parameter has a <strong>detailed description</strong>. Hover over it, or open its page in the <a href="../../reference/index.html">Component reference</a>.</li>
+<li>Many components have a <strong>right-click menu</strong> with extended options.</li>
+<li>The <strong>message</strong> under a component shows its status, such as <code>Converged</code> or the number of solutions.</li>
+<li>Parameters like <a class="clink" href="../../reference/basic-param/pfoam.html"><img src="../../components/PFoam.png" class="cin"> <code>PFoam</code></a> can be <strong>baked</strong> through the right-click menu.</li>
+</ul>
+<h2 id="draw-good-force-diagrams">Draw good force diagrams<a class="headerlink" href="#draw-good-force-diagrams" title="Permanent link">&para;</a></h2>
+<ul>
+<li>All faces must be <strong>planar</strong>, and neighboring faces must share <strong>whole edges</strong>.</li>
+<li>Keep the cells <strong>convex</strong> and of similar size. Very short edges and thin cells are hard to solve.</li>
+<li>Set <code>Absolute Tolerance</code> of <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> well below the shortest edge.</li>
+</ul>
+<h2 id="select-elements">Select elements<a class="headerlink" href="#select-elements" title="Permanent link">&para;</a></h2>
+<p>Most constraints need the <strong>IDs</strong> of vertices or edges. There are three ways to get them.</p>
+<ul>
+<li>Read them from the viewport with <a class="clink" href="../../reference/check-elements/display-vertex-id.html"><img src="../../components/DisplayVertexID.png" class="cin"> <code>Display Vertex ID</code></a> and <a class="clink" href="../../reference/check-elements/display-pfedge-id.html"><img src="../../components/DisplayPFEdgeID.png" class="cin"> <code>Display PFEdge ID</code></a>.</li>
+<li>Pick them with <a class="clink" href="../../reference/check-elements/select-vertex-with-cursor.html"><img src="../../components/SelectVertexWithCursor.png" class="cin"> <code>Select Vertex With Cursor</code></a> and <a class="clink" href="../../reference/check-elements/select-pfedge-with-cursor.html"><img src="../../components/SelectPFEdgeWithCursor.png" class="cin"> <code>Select PFEdge With Cursor</code></a>.</li>
+<li>Find them with helper geometry, such as a point or a box, using <a class="clink" href="../../reference/check-elements/filter-pfvertex.html"><img src="../../components/FilterPFVertex.png" class="cin"> <code>Filter PFVertex</code></a> and <a class="clink" href="../../reference/check-elements/filter-pfedge.html"><img src="../../components/FilterPFEdge.png" class="cin"> <code>Filter PFEdge</code></a>.</li>
+</ul>
+<p>IDs can change when the force diagram is rebuilt, so check them after changing its topology. Helper geometry avoids this problem.</p>
+<h2 id="when-something-looks-wrong">When something looks wrong<a class="headerlink" href="#when-something-looks-wrong" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The edges are not perpendicular to their faces.</strong> Use <a class="clink" href="../../reference/build/visualize-deviation.html"><img src="../../components/VisualizeDeviation.png" class="cin"> <code>Visualize Deviation</code></a> to see where. Remove some constraints or allow more iterations.</li>
+<li><strong>There is unwanted tension.</strong> Set a positive minimum length in <a class="clink" href="../../reference/numerical/linear-optimization-solver.html"><img src="../../components/LinearOptimizationSolver.png" class="cin"> <code>Linear Optimization Solver</code></a>.</li>
+<li><strong>Compression and tension are swapped.</strong> Use <a class="clink" href="../../reference/build/flip-force-direction.html"><img src="../../components/FlipForceDirection.png" class="cin"> <code>Flip Force Direction</code></a>.</li>
+<li><strong>A Numerical component does not run.</strong> Check Python in the right-click menu of <a class="clink" href="../../reference/build/example-files.html"><img src="../../components/ExampleFiles.png" class="cin"> <code>Example Files</code></a>.</li>
+</ul>
+<h2 id="learn-polyframe">Learn PolyFrame<a class="headerlink" href="#learn-polyframe" title="Permanent link">&para;</a></h2>
+<p>There is no better way to learn PolyFrame than playing with it. Take your time and explore all embedded examples in <a class="clink" href="../../reference/build/example-files.html"><img src="../../components/ExampleFiles.png" class="cin"> <code>Example Files</code></a>.</p>
+<h2 id="grasshopper-tips">Grasshopper tips<a class="headerlink" href="#grasshopper-tips" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Do not internalize heavy data in Grasshopper, as it slows down editing the file.</li>
+<li>Lock the Grasshopper canvas when you need to make multiple changes before seeing the new result.</li>
+<li>We recommend another Grasshopper plug-in, <a href="https://www.food4rhino.com/en/app/sunglasses">Sunglasses</a>, to display component names.</li>
+</ul>
 
 
 
@@ -3785,7 +3903,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:03:44 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:32:16 UTC">December 20, 2026</span>
   </span>
 
     

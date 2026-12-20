@@ -1033,6 +1033,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Data input and output
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="data-input-and-output.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1044,6 +1057,52 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#between-rhino-and-grasshopper" class="md-nav__link">
+    <span class="md-ellipsis">
+      Between Rhino and Grasshopper
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      Web tools
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#to-other-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      To other components
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3761,14 +3820,32 @@
 
 
 <h1 id="data-input-and-output">Data input and output<a class="headerlink" href="#data-input-and-output" title="Permanent link">&para;</a></h1>
+<h2 id="between-rhino-and-grasshopper">Between Rhino and Grasshopper<a class="headerlink" href="#between-rhino-and-grasshopper" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
-<p><code>7. Data input and output</code></p>
+<p><code>7. Data input and output → (1) Data transfer between Rhino and Grasshopper</code></p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Under construction</p>
-<p>This page will be added soon.</p>
+<figure>
+<p><img alt="" src="bake.gif" /></p>
+<figcaption>
+<p>Baking a form diagram and continuing in Rhino</p>
+</figcaption>
+</figure>
+<p>There are two ways to bake a diagram.</p>
+<ul>
+<li>Right-click a <a class="clink" href="../../reference/basic-param/pfoam.html"><img src="../../components/PFoam.png" class="cin"> <code>PFoam</code></a> parameter and bake it. A force diagram becomes faces, and a form diagram becomes curves.</li>
+<li>Use <a class="clink" href="../../reference/io/pfbake.html"><img src="../../components/PFBake.png" class="cin"> <code>PFBake</code></a> to choose the type of geometry. Connect a button to <code>Bake</code>, as every solution with true bakes a new copy.</li>
+</ul>
+<p><a class="clink" href="../../reference/io/pfbake.html"><img src="../../components/PFBake.png" class="cin"> <code>PFBake</code></a> bakes a <strong>group</strong> of objects and stores the full data of both diagrams with it. To get the diagram back, reference <strong>all objects</strong> of the group in a Geometry parameter, and connect it to <a class="clink" href="../../reference/io/pfload.html"><img src="../../components/PFLoad.png" class="cin"> <code>PFLoad</code></a>. If you edited the objects in Rhino, the diagram follows. <a class="clink" href="../../reference/build/switch-form-force.html"><img src="../../components/SwitchFormForce.png" class="cin"> <code>Switch Form Force</code></a> gives its dual.</p>
+<p>This is also a way to save a finished diagram in the Rhino file.</p>
+<h2 id="web-tools">Web tools<a class="headerlink" href="#web-tools" title="Permanent link">&para;</a></h2>
+<div class="admonition example-block">
+<p class="admonition-title">Example File</p>
+<p><code>7. Data input and output → (2) Web tool</code></p>
 </div>
+<p><a class="clink" href="../../reference/io/web-tools.html"><img src="../../components/WebTools.png" class="cin"> <code>Web Tools</code></a> opens <a href="https://polyhedralstructureslaboratory.github.io/i3dgs/examples/example_1.html">interactive examples</a> of 3D graphic statics in the browser. <a class="clink" href="../../reference/io/save-json-file.html"><img src="../../components/SaveJsonFile.png" class="cin"> <code>Save Json File</code></a> saves a diagram and its dual to a Json file for them.</p>
+<h2 id="to-other-components">To other components<a class="headerlink" href="#to-other-components" title="Permanent link">&para;</a></h2>
+<p>PolyFrame elements turn into common geometry when connected to other Grasshopper components: a <a class="clink" href="../../reference/basic-param/pfvertex.html"><img src="../../components/PFVertex.png" class="cin"> <code>PFVertex</code></a> into a point, a <a class="clink" href="../../reference/basic-param/pfedge.html"><img src="../../components/PFEdge.png" class="cin"> <code>PFEdge</code></a> into a line, and a <a class="clink" href="../../reference/basic-param/pfface.html"><img src="../../components/PFFace.png" class="cin"> <code>PFFace</code></a> or <a class="clink" href="../../reference/basic-param/pfcell.html"><img src="../../components/PFCell.png" class="cin"> <code>PFCell</code></a> into a Brep or mesh. See <a href="../visualization/visualization.html#get-the-geometry">Visualization</a> for how to get them.</p>
 
 
 
@@ -3789,7 +3866,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:03:44 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:32:16 UTC">December 20, 2026</span>
   </span>
 
     

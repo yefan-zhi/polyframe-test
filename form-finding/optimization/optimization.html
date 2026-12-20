@@ -837,6 +837,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Optimization
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="optimization.html" class="md-nav__link md-nav__link--active">
         
   
@@ -848,6 +861,52 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#find-a-form-within-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Find a form within limits
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-a-solver" class="md-nav__link">
+    <span class="md-ellipsis">
+      Choose a solver
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      Other objectives
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3761,13 +3820,77 @@
 
 
 <h1 id="optimization">Optimization<a class="headerlink" href="#optimization" title="Permanent link">&para;</a></h1>
+<p>The <a href="../algebraic-method/algebraic-method.html">algebraic method</a> gives many possible forms. For a complex force diagram, the first solution may have very short edges, or unwanted tension. <a class="clink" href="../../reference/numerical/linear-optimization-solver.html"><img src="../../components/LinearOptimizationSolver.png" class="cin"> <code>Linear Optimization Solver</code></a> searches all solutions for one with <strong>even edge lengths within your limits</strong>.</p>
+<h2 id="find-a-form-within-limits">Find a form within limits<a class="headerlink" href="#find-a-form-within-limits" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
-<p><code>3. Form-finding using algebraic method</code></p>
+<p><code>3. Form-finding using algebraic method → (5) Constraint minimum and maximum edge length</code></p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Under construction</p>
-<p>This page will be added soon.</p>
+<p>Connect <code>Algebraic Form</code> of <a class="clink" href="../../reference/numerical/algebraic-dual.html"><img src="../../components/AlgebraicDual.png" class="cin"> <code>Algebraic Dual</code></a> to the solver. Add <a href="../algebraic-method/algebraic-method.html#add-constraints">constraints</a> in between if you need them. They are kept.</p>
+<p>Compression edges have positive lengths, and tension edges negative ones. The limits therefore also control the type of force.</p>
+<figure>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compression only</td>
+<td><code>Min Edge Length</code> above 0</td>
+</tr>
+<tr>
+<td>Tension only</td>
+<td><code>Max Edge Length</code> below 0</td>
+</tr>
+<tr>
+<td>No short edges, compression or tension</td>
+<td><code>Min Unsigned Edge Length</code></td>
+</tr>
+<tr>
+<td>Nodes not too close to each other</td>
+<td><code>Min Distance</code></td>
+</tr>
+<tr>
+<td>Only some edges</td>
+<td><code>Edge Mask</code></td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p>Common goals and the inputs to use</p>
+</figcaption>
+</figure>
+<figure>
+<p><img alt="" class="w150" src="length-limits.png" /></p>
+<figcaption>
+<p class="annotate">Limits on the edge length: (a) compression, (b) tension, (c) minimum and maximum, (d) minimum regardless of sign, (e) combined (1)</p>
+<ol>
+<li>Image adapted from: Y. Lu, “Objective-driven form-finding in algebraic 3D graphic statics via mixed-integer linear programming,” in <em>Proceedings of the IASS 2025 Symposium: The Living Past as a Source of Innovation</em>, Mexico City, Mexico, 2025. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@inproceedings{Lu-2025-Graphic-Statics,&#10;    author = {Lu, Yao},&#10;    title = {Objective-driven form-finding in algebraic 3D graphic statics via mixed-integer linear programming},&#10;    booktitle = {Proceedings of the IASS 2025 Symposium: The Living Past as a Source of Innovation},&#10;    address = {Mexico City, Mexico},&#10;    year = {2025}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+</ol>
+</figcaption>
+</figure>
+<h2 id="choose-a-solver">Choose a solver<a class="headerlink" href="#choose-a-solver" title="Permanent link">&para;</a></h2>
+<p>The solver runs in the background, and the message shows its progress. Right-click to choose another one. Only <strong>CBC</strong> and <strong>SCIP</strong> support <code>Min Unsigned Edge Length</code> and <code>Min Distance</code>, which make the problem harder and slower.</p>
+<p>If no solution is found, loosen the limits or remove some constraints.</p>
+<h2 id="other-objectives">Other objectives<a class="headerlink" href="#other-objectives" title="Permanent link">&para;</a></h2>
+<p>An optimization can have other goals, such as the smallest total length or the least material. The figure shows how much they change the form. The component in PolyFrame 2 makes the lengths as even as possible.</p>
+<figure>
+<p><img alt="" class="w150" src="objectives.png" /></p>
+<figcaption>
+<p class="annotate">Forms of the same force diagram (a) with different limits and objectives (1)</p>
+<ol>
+<li>Image adapted from: Y. Lu, “Objective-driven form-finding in algebraic 3D graphic statics via mixed-integer linear programming,” in <em>Proceedings of the IASS 2025 Symposium: The Living Past as a Source of Innovation</em>, Mexico City, Mexico, 2025. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@inproceedings{Lu-2025-Graphic-Statics,&#10;    author = {Lu, Yao},&#10;    title = {Objective-driven form-finding in algebraic 3D graphic statics via mixed-integer linear programming},&#10;    booktitle = {Proceedings of the IASS 2025 Symposium: The Living Past as a Source of Innovation},&#10;    address = {Mexico City, Mexico},&#10;    year = {2025}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+</ol>
+</figcaption>
+</figure>
+<div class="admonition example-block">
+<p class="admonition-title">References</p>
+<ul>
+<li>Y. Lu, “Objective-driven form-finding in algebraic 3D graphic statics via mixed-integer linear programming,” in <em>Proceedings of the IASS 2025 Symposium: The Living Past as a Source of Innovation</em>, Mexico City, Mexico, 2025. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@inproceedings{Lu-2025-Graphic-Statics,&#10;    author = {Lu, Yao},&#10;    title = {Objective-driven form-finding in algebraic 3D graphic statics via mixed-integer linear programming},&#10;    booktitle = {Proceedings of the IASS 2025 Symposium: The Living Past as a Source of Innovation},&#10;    address = {Mexico City, Mexico},&#10;    year = {2025}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+</ul>
 </div>
 
 
@@ -3789,7 +3912,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:03:44 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:32:16 UTC">December 20, 2026</span>
   </span>
 
     

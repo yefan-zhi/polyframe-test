@@ -791,6 +791,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Iterative method
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="iterative-method.html" class="md-nav__link md-nav__link--active">
         
   
@@ -802,6 +815,67 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#find-a-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      Find a form
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      Add constraints
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add constraints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#over-constrained-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      Over-constrained forms
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flat-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flat faces
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3761,13 +3835,51 @@
 
 
 <h1 id="iterative-method">Iterative method<a class="headerlink" href="#iterative-method" title="Permanent link">&para;</a></h1>
+<p>The iterative method moves the vertices of the form diagram step by step, until every edge is perpendicular to its face in the force diagram. It is intuitive and accepts almost any constraint geometry, but it only works for structures in <strong>pure compression or pure tension</strong>.</p>
+<figure>
+<p><img alt="" class="w80" src="workflow.png" /></p>
+<figcaption>
+<p class="annotate">The iterative workflow. The figure shows the commands of the first PolyFrame for Rhino (1)</p>
+<ol>
+<li>Image adapted from: A. Nejur and M. Akbarzadeh, “<a href="https://doi.org/10.1016/j.cad.2021.103003">PolyFrame, Efficient Computation for 3D Graphic Statics</a>,” <em>Computer-Aided Design</em>, vol. 134, p. 103003, 2021. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@article{Nejur-2021-Graphic-Statics,&#10;    author = {Nejur, Andrei and Akbarzadeh, Masoud},&#10;    title = {PolyFrame, Efficient Computation for 3D Graphic Statics},&#10;    journal = {Computer-Aided Design},&#10;    volume = {134},&#10;    pages = {103003},&#10;    year = {2021},&#10;    doi = {10.1016/j.cad.2021.103003}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+</ol>
+</figcaption>
+</figure>
+<h2 id="find-a-form">Find a form<a class="headerlink" href="#find-a-form" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
-<p><code>2. Form-finding using iterative method</code></p>
+<p><code>2. Form-finding using iterative method → (1) A simple bridge</code></p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Under construction</p>
-<p>This page will be added soon.</p>
+<ol>
+<li>Build the diagrams with <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a>.</li>
+<li>Connect the form diagram, <code>Form PFoam</code>, to <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a>.</li>
+</ol>
+<p>The solver stops when the largest angle between an edge and the normal of its face is below <code>Deviation</code>, in degrees. The message then shows <code>Converged</code>. If it shows <code>Not Converged</code>, increase <code>Max Iteration</code> or check the force diagram. Press <code>Esc</code> to stop early.</p>
+<p><a class="clink" href="../../reference/build/visualize-deviation.html"><img src="../../components/VisualizeDeviation.png" class="cin"> <code>Visualize Deviation</code></a> colors the edges from green (no deviation) to red.</p>
+<h2 id="add-constraints">Add constraints<a class="headerlink" href="#add-constraints" title="Permanent link">&para;</a></h2>
+<div class="admonition example-block">
+<p class="admonition-title">Example File</p>
+<p><code>2. Form-finding using iterative method → (2) A simple bridge with constraints</code></p>
+</div>
+<p>Place these components between <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> and <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a>.</p>
+<ul>
+<li><a class="clink" href="../../reference/constraints/pfvertex-constraints.html"><img src="../../components/PFVertexConstraints.png" class="cin"> <code>PFVertex Constraints</code></a> pulls vertices to points, curves, Breps, or meshes.</li>
+<li><a class="clink" href="../../reference/constraints/pfedge-constraints.html"><img src="../../components/PFEdgeConstraints.png" class="cin"> <code>PFEdge Constraints</code></a> gives edges a target length.</li>
+</ul>
+<p>The form does not change until <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a> runs. <code>Coefficient</code> sets how strongly a constraint pulls. Use <a class="clink" href="../../reference/constraints/show-constraints.html"><img src="../../components/ShowConstraints.png" class="cin"> <code>Show Constraints</code></a> to check the constraints, and <a class="clink" href="../../reference/constraints/clear-all-constraints.html"><img src="../../components/ClearAllConstraints.png" class="cin"> <code>Clear All Constraints</code></a> to remove them.</p>
+<h3 id="over-constrained-forms">Over-constrained forms<a class="headerlink" href="#over-constrained-forms" title="Permanent link">&para;</a></h3>
+<div class="admonition example-block">
+<p class="admonition-title">Example File</p>
+<p><code>2. Form-finding using iterative method → (3) A simple bridge that is over-constrained</code></p>
+</div>
+<p>Constraints are <strong>averaged</strong> with the equilibrium, so they may not be met exactly. If there are too many, the solver does not converge, and the result is a compromise between the two. To hit the targets exactly, use the <a href="../algebraic-method/algebraic-method.html">algebraic method</a>.</p>
+<h2 id="flat-faces">Flat faces<a class="headerlink" href="#flat-faces" title="Permanent link">&para;</a></h2>
+<p><a class="clink" href="../../reference/build/pfplanarize.html"><img src="../../components/PFPlanarize.png" class="cin"> <code>PFPlanarize</code></a> moves the vertices until all faces are planar. It can also flatten Breps with slightly twisted faces before <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a>.</p>
+<div class="admonition example-block">
+<p class="admonition-title">References</p>
+<ul>
+<li>A. Nejur and M. Akbarzadeh, “<a href="https://doi.org/10.1016/j.cad.2021.103003">PolyFrame, Efficient Computation for 3D Graphic Statics</a>,” <em>Computer-Aided Design</em>, vol. 134, p. 103003, 2021. <a class="bibtex-copy" role="button" tabindex="0" title="Copy BibTeX" data-bibtex="@article{Nejur-2021-Graphic-Statics,&#10;    author = {Nejur, Andrei and Akbarzadeh, Masoud},&#10;    title = {PolyFrame, Efficient Computation for 3D Graphic Statics},&#10;    journal = {Computer-Aided Design},&#10;    volume = {134},&#10;    pages = {103003},&#10;    year = {2021},&#10;    doi = {10.1016/j.cad.2021.103003}&#10;}"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M620.8 95.4c-30.8.4-42.1 16.6-47.7 24.5l-.1.1-55.7 80.5 82.8 121.1c7.5 10.6 11.3 12.5 35.4 12.5v9.1c-9.1-.7-28-.7-37.7-.7-12.4 0-30.8 0-42.9.7v-9.1c13.2-.8 16.6-7.3 16.6-10.2 0-1.1 0-2.3-3-6.4L503 221.2l-60.2 87.9c-1.9 2.7-3.8 5.4-3.8 10.2 0 6.1 3.4 13.6 15 14.7v9.1c-9.4-.7-27.1-.7-37.2-.7H414L402.3 425H206.4v-9.1c26.7 0 30.9 0 30.9-16.9V195.8c0-16.9-4.3-16.9-30.9-16.9v-10.3h19.8c-4.8-61.1-10.8-71.7-68-71.8h-20.7c-6.8 1.5-6.8 6.1-6.8 14.4v205c0 13.6 1.1 17.8 32.4 17.8h10.5v9.1h-.4c-17.9-.3-36.7-.7-54.9-.7s-36.9.3-54.8.7h-.6V334h10.7c31.7 0 32.8-4.1 32.8-17.8v-205c0-8.7 0-13.2-7.2-14.3H78.4c-58.4 0-63.7 10.9-68.6 73.3H3l6.3-83.3h217.5l6.1 81.8H397l9 83.3h-6.8c-5.3-49.8-12.1-73-70.3-73h-51.5c-15 0-15.8 1.9-15.8 14.6v93.3h35.5c35.5 0 38.9-12.8 38.9-44h6v97.9h-6c0-31.8-3.4-44.8-38.9-44.8h-35.5v105.2c0 13 .7 14.8 15.8 14.8h52.2c61.1 0 69.9-25.8 77.4-73.6-7.7 0-16.3.2-22.2.7V334c7.2 0 31.7-.4 47.8-23.8l65.5-95.7-72.7-106.7c-8.3-11.7-15.1-12.5-35.8-12.5v-9.1c9.1.7 27.9.7 37.7.7 12.4 0 30.8 0 42.9-.7v9.1c-12.5.4-16.6 6.8-16.6 10.2 0 1.1.4 2.3 3 6.4l55.7 81.6 49.7-72.1c2.7-3.7 4.5-6.8 4.5-11.3 0-6.1-3-13.6-15-14.8v-9.1c9.4.7 24.8.7 37.2.7 9 0 23.3 0 32-.7v9.1z"/></svg></span></a></li>
+</ul>
 </div>
 
 
@@ -3789,7 +3901,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:03:44 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:32:16 UTC">December 20, 2026</span>
   </span>
 
     

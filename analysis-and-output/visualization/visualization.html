@@ -964,6 +964,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Visualization
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="visualization.html" class="md-nav__link md-nav__link--active">
         
   
@@ -975,6 +988,61 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pipes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minkowski-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      Minkowski sum
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#look-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      Look inside
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-the-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      Get the geometry
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3761,14 +3829,69 @@
 
 
 <h1 id="visualization">Visualization<a class="headerlink" href="#visualization" title="Permanent link">&para;</a></h1>
+<h2 id="pipes">Pipes<a class="headerlink" href="#pipes" title="Permanent link">&para;</a></h2>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
-<p><code>4. Visualization</code></p>
+<p><code>4. Visualization → (1) Pipe representation</code></p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Under construction</p>
-<p>This page will be added soon.</p>
+<p><a class="clink" href="../../reference/build/pfpipe.html"><img src="../../components/PFPipe.png" class="cin"> <code>PFPipe</code></a> draws every member of a form diagram as a pipe. A larger force gives a thicker pipe and a darker color, blue for compression and red for tension. Set the smallest and largest radius with <code>MinR</code> and <code>MaxR</code>. Baked pipes keep their colors.</p>
+<p>For lines that do not come from a form diagram, such as the results of <a href="../matrix-analysis/matrix-analysis.html">Matrix analysis</a>, use <a class="clink" href="../../reference/numerical/pfpipe-with-line.html"><img src="../../components/PFPipeWithLine.png" class="cin"> <code>PFPipe With Line</code></a>.</p>
+<h2 id="minkowski-sum">Minkowski sum<a class="headerlink" href="#minkowski-sum" title="Permanent link">&para;</a></h2>
+<div class="admonition example-block">
+<p class="admonition-title">Example File</p>
+<p><code>4. Visualization → (2) Minkowski sum</code></p>
 </div>
+<figure>
+<p><img alt="" src="minkowski-sum.gif" /></p>
+<figcaption>
+<p>From the force diagram to the form diagram</p>
+</figcaption>
+</figure>
+<p>A Minkowski sum shows both diagrams in one solid. Each node of the form is replaced by its force cell, and each member by a prism with the shape of its face. The size of a member shows its force, so it is also a good start for designing the real structure.</p>
+<ul>
+<li><a class="clink" href="../../reference/build/quick-minkowski-sum.html"><img src="../../components/QuickMinkowskiSum.png" class="cin"> <code>Quick Minkowski Sum</code></a> has a single <code>Factor</code>: 0 is the force diagram, and 1 is the form diagram.</li>
+<li><a class="clink" href="../../reference/build/minkowski-sum.html"><img src="../../components/MinkowskiSum.png" class="cin"> <code>Minkowski Sum</code></a> sets the scales of the two diagrams separately.</li>
+</ul>
+<p>Right-click to show or hide the nodes and the links.</p>
+<h2 id="look-inside">Look inside<a class="headerlink" href="#look-inside" title="Permanent link">&para;</a></h2>
+<figure>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="clink" href="../../reference/build/cell-separator.html"><img src="../../components/CellSeparator.png" class="cin"> <code>Cell Separator</code></a></td>
+<td>The cells, moved apart</td>
+</tr>
+<tr>
+<td><a class="clink" href="../../reference/check-elements/display-pfedge-force.html"><img src="../../components/DisplayPFEdgeForce.png" class="cin"> <code>Display PFEdge Force</code></a></td>
+<td>Forces of the members</td>
+</tr>
+<tr>
+<td><a class="clink" href="../../reference/check-elements/display-pfedge-length.html"><img src="../../components/DisplayPFEdgeLength.png" class="cin"> <code>Display PFEdge Length</code></a></td>
+<td>Lengths of the edges</td>
+</tr>
+<tr>
+<td><a class="clink" href="../../reference/check-elements/display-pfedge-id.html"><img src="../../components/DisplayPFEdgeID.png" class="cin"> <code>Display PFEdge ID</code></a>, <a class="clink" href="../../reference/check-elements/display-vertex-id.html"><img src="../../components/DisplayVertexID.png" class="cin"> <code>Display Vertex ID</code></a>,<br><a class="clink" href="../../reference/check-elements/display-face-id.html"><img src="../../components/DisplayFaceID.png" class="cin"> <code>Display Face ID</code></a>, <a class="clink" href="../../reference/check-elements/display-pfcell-id.html"><img src="../../components/DisplayPFCellID.png" class="cin"> <code>Display PFCell ID</code></a></td>
+<td>IDs of the elements</td>
+</tr>
+<tr>
+<td><a class="clink" href="../../reference/check-elements/volumetric-arrow.html"><img src="../../components/VolumetricArrow.png" class="cin"> <code>Volumetric Arrow</code></a></td>
+<td>Solid arrows, for example for external forces</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p>Components to look inside a diagram</p>
+</figcaption>
+</figure>
+<h2 id="get-the-geometry">Get the geometry<a class="headerlink" href="#get-the-geometry" title="Permanent link">&para;</a></h2>
+<p><a class="clink" href="../../reference/check-elements/explode-pfoam.html"><img src="../../components/ExplodePFoam.png" class="cin"> <code>Explode PFoam</code></a> gives all elements of a diagram. Sort them with <a class="clink" href="../../reference/check-elements/separate-pfedges-by-type.html"><img src="../../components/SeparatePFEdgesByType.png" class="cin"> <code>Separate PFEdges By Type</code></a> and <a class="clink" href="../../reference/check-elements/separate-pffaces-by-type.html"><img src="../../components/SeparatePFFacesByType.png" class="cin"> <code>Separate PFFaces By Type</code></a>, for example to get only the members without the external forces.</p>
+<p>The <code>Inspect</code> components, such as <a class="clink" href="../../reference/check-elements/inspect-pfedge.html"><img src="../../components/InspectPFEdge.png" class="cin"> <code>Inspect PFEdge</code></a>, give the properties and the neighbors of an element, which is useful for detailing and fabrication.</p>
 
 
 
@@ -3789,7 +3912,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:03:44 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:32:16 UTC">December 20, 2026</span>
   </span>
 
     

@@ -539,6 +539,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    First example
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="first-example.html" class="md-nav__link md-nav__link--active">
         
   
@@ -550,6 +563,52 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#open-an-example-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Open an example file
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-simple-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      A simple bridge
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-your-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      Find your way
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3761,15 +3820,67 @@
 
 
 <h1 id="first-example">First example<a class="headerlink" href="#first-example" title="Permanent link">&para;</a></h1>
+<h2 id="open-an-example-file">Open an example file<a class="headerlink" href="#open-an-example-file" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="" src="example-files.gif" /></p>
+<figcaption>
+<p>Opening an example file</p>
+</figcaption>
+</figure>
+<p>Place <a class="clink" href="../../reference/build/example-files.html"><img src="../../components/ExampleFiles.png" class="cin"> <code>Example Files</code></a> on the canvas and click <code>Choose An Example</code>. Throughout this website, the following box suggests example files to open.</p>
 <div class="admonition example-block">
 <p class="admonition-title">Example File</p>
-<p><code>1. Build a force diagram</code><br>
-<code>2. Form-finding using iterative method</code></p>
+<p><code>2. Form-finding using iterative method → (1) A simple bridge</code></p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Under construction</p>
-<p>This page will be added soon.</p>
-</div>
+<p>Let's open this one!</p>
+<h2 id="a-simple-bridge">A simple bridge<a class="headerlink" href="#a-simple-bridge" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="" src="bridge.gif" /></p>
+<figcaption>
+<p>Changing the force diagram changes the bridge</p>
+</figcaption>
+</figure>
+<p>The example has three steps.</p>
+<ol>
+<li><strong>Draw the forces.</strong> A cluster creates a group of Breps from a few sliders. They are the cells of the force diagram.</li>
+<li><strong>Build the diagrams.</strong> <a class="clink" href="../../reference/build/pfbuild.html"><img src="../../components/PFBuild.png" class="cin"> <code>PFBuild</code></a> assembles the Breps into a force diagram and creates a first form diagram. The nodes and members are connected correctly, but the form is not in equilibrium yet.</li>
+<li><strong>Find the form.</strong> <a class="clink" href="../../reference/build/pfperp.html"><img src="../../components/PFPerp.png" class="cin"> <code>PFPerp</code></a> moves the vertices until every member is perpendicular to its face in the force diagram. Now the form is in equilibrium.</li>
+</ol>
+<p>Blue lines are members in compression, and green arrows are external forces. Move the sliders to see how the bridge follows the forces.</p>
+<p>To learn why this works, continue with <a href="../form-and-force-diagrams/form-and-force-diagrams.html">Form and force diagrams</a>.</p>
+<h2 id="find-your-way">Find your way<a class="headerlink" href="#find-your-way" title="Permanent link">&para;</a></h2>
+<p>Click a component name anywhere on this website to open its page in the <a href="../../reference/index.html">Component reference</a>, which describes its inputs, outputs, and right-click menu, and lists example files that use it.</p>
+<figure>
+<table>
+<thead>
+<tr>
+<th>Website</th>
+<th>Example files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Getting started</td>
+<td>0. Introduction to data types</td>
+</tr>
+<tr>
+<td>Force diagrams</td>
+<td>1. Build a force diagram</td>
+</tr>
+<tr>
+<td>Form-finding</td>
+<td>2. Form-finding using iterative method<br>3. Form-finding using algebraic method</td>
+</tr>
+<tr>
+<td>Analysis and output</td>
+<td>4. Visualization<br>5. Shellular funicular<br>6. Matrix analysis of form diagrams<br>7. Data input and output</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p>Folder structure of the example files</p>
+</figcaption>
+</figure>
 
 
 
@@ -3790,7 +3901,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:03:44 UTC">December 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 20, 2026 15:32:16 UTC">December 20, 2026</span>
   </span>
 
     
