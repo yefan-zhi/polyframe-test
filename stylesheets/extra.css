@@ -1,0 +1,637 @@
+/* image */
+  /* component inline icon */
+  .cin {
+    height: 1em !important; 
+    vertical-align: -0.2em !important;
+  }
+
+  /* slightly bigger inline icon */
+  img.si{
+    display: inline-block !important;
+    height: 1.5em !important;
+    vertical-align: -0.4em !important;
+    padding-left: auto !important;
+    padding-right: auto !important;
+  }
+
+  img.fillet {
+    border-radius: 5px;
+  }
+
+  /* main images, using elsevier one column = 190mm rule */
+  /* 1031.81px 190mm */
+  img.w10  { max-width: calc(1031.81px * 10 / 190); width: 100%; }
+  img.w20  { max-width: calc(1031.81px * 20 / 190); width: 100%; }
+  img.w30  { max-width: calc(1031.81px * 30 / 190); width: 100%; }
+  img.w40  { max-width: calc(1031.81px * 40 / 190); width: 100%; }
+  img.w50  { max-width: calc(1031.81px * 50 / 190); width: 100%; }
+  img.w60  { max-width: calc(1031.81px * 60 / 190); width: 100%; }
+  img.w70  { max-width: calc(1031.81px * 70 / 190); width: 100%; }
+  img.w80  { max-width: calc(1031.81px * 80 / 190); width: 100%; }
+  img.w90  { max-width: calc(1031.81px * 90 / 190); width: 100%; }
+  img.w100 { max-width: calc(1031.81px * 100 / 190); width: 100%; }
+  img.w110 { max-width: calc(1031.81px * 110 / 190); width: 100%; }
+  img.w120 { max-width: calc(1031.81px * 120 / 190); width: 100%; }
+  img.w130 { max-width: calc(1031.81px * 130 / 190); width: 100%; }
+  img.w140 { max-width: calc(1031.81px * 140 / 190); width: 100%; }
+  img.w150 { max-width: calc(1031.81px * 150 / 190); width: 100%; }
+  img.w160 { max-width: calc(1031.81px * 160 / 190); width: 100%; }
+  img.w170 { max-width: calc(1031.81px * 170 / 190); width: 100%; }
+  img.w180 { max-width: calc(1031.81px * 180 / 190); width: 100%; }
+  img.w190 { max-width: calc(1031.81px * 190 / 190); width: 100%; }
+
+/* extra space at bottom of main contents */
+  .md-content {
+    padding-bottom: 100px;
+  }
+
+/* admonition example with PolyFrame icon (from private/PF2WebsiteLogoForExampleFileSil.svg) */
+  :root {
+    --primary-r: 4;
+    --primary-g: 80;
+    --primary-b: 179;
+  }
+
+  :root {
+    --md-admonition-icon--polyframe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 1 22 22'%3E%3Cpath d='M23,8.98s0-.02,0-.03c0-.02-.01-.04-.01-.06,0-.02,0-.03,0-.04,0,0,0,0,0,0-.01-.02-.02-.03-.02-.04-.01-.02-.02-.03-.03-.05,0-.01,0-.02,0-.03-.01,0-.02-.01-.03-.02,0-.01,0-.03-.02-.04,0,0-.01-.02-.02-.03-.02-.01-.03-.02-.05-.04-.01,0-.03-.02-.04-.03-.01,0-.02-.02-.03-.02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0-.01-.02-.01-2.61-1.53-7.85-4.57-10.46-6.07-.01,0-.02,0-.03-.01-.02-.01-.04-.02-.06-.03-.02,0-.05-.01-.07-.02-.02,0-.04,0-.06,0-.01,0-.02,0-.03,0-.01,0-.02,0-.03,0-.02,0-.04,0-.07,0-.02,0-.04.02-.07.02-.02.01-.04.02-.06.03,0,0-.01,0-.02,0L1.27,8.53s-.03.03-.05.04c-.02.01-.03.02-.04.03-.02.02-.03.03-.05.04,0,.01-.02.02-.03.03,0,.01,0,.03-.01.04,0,0-.02.01-.02.02,0,0,0,.02-.01.03-.01.02-.02.03-.03.05,0,.01,0,.02-.01.03,0,0,0,0,0,0,0,.02,0,.03,0,.04-.01.03-.01.05-.01.07,0,.01-.01.02-.01.03v6.04s0,.02,0,.03c0,.02.01.04.01.06,0,.02,0,.03,0,.05,0,0,0,0,0,0,.01,0,.01,0,.02,0,0,.01,0,.02,0,.02,0,.02.02.04.03.06,0,.01,0,.02,0,.03.01,0,.02.01.02.02.02.02.03.04.05.06.02.02.04.04.06.05.01.01.02.02.03.03.01,0,.02.02.03.02h0s0,0,0,0l10.52,6.08s0,0,0,0c0,0,.02,0,.02.01.07.04.15.06.23.06s.15-.02.22-.06c0,0,.02,0,.02,0,0,0,0,0,0,0,2.62-1.51,7.87-4.56,10.48-6.08,0,0,0,0,0,0,0,0,.01,0,.01,0,.01-.01.02-.02.03-.03.01,0,.02-.02.03-.03.02-.02.05-.03.06-.06.02-.01.03-.03.05-.05,0,0,0-.01.01-.02,0,0,0-.02.01-.03.01-.02.02-.04.03-.06,0,0,0,0,0,0,0-.01,0-.01.01-.02,0,0,0,0,0,0,0-.02,0-.03,0-.04,0-.03.01-.05.01-.07,0,0,0-.02,0-.03V8.98ZM2,9.84l3.75,2.16-3.75,2.16V9.84ZM5.3,10.58l1.95.56-.49.28L5.3,10.58ZM6.76,12.58l.47.27-1.89.54L6.76,12.58ZM7.76,12l.83-.48,1.62.47-1.65.47L7.76,12ZM11.52,11.32l-1.72-.49,1.72-.99V11.32ZM12.52,9.84l1.71.99-1.71.49V9.84ZM11.52,12.65v1.51l-1.75-1.01L11.52,12.65ZM12.52,12.65l1.74.5-1.74,1.01V12.65ZM13.82,11.99l1.61-.47.83.48-.8.46L13.82,11.99ZM16.77,11.14l1.94-.56-1.45.84L16.77,11.14ZM17.26,12.58l1.41.81-1.88-.54L17.26,12.58ZM18.26,12l3.74-2.16v4.32L18.26,12ZM15.57,10.45l-3.05-1.76V3.77c2.42,1.39,6.21,3.59,8.72,5.05L15.57,10.45ZM11.52,7v1.69l-3.06,1.76-5.69-1.63L11.52,3.77V7ZM8.43,13.54l3.09,1.77v4.92L2.77,15.18,8.43,13.54ZM12.52,15.31l3.07-1.77,5.65,1.64c-2.51,1.46-6.3,3.66-8.72,5.05V15.31Z'/%3E%3C/svg%3E")
+  }
+
+  .md-typeset .admonition.example-inline,
+  .md-typeset details.example-inline {
+    border-color: var(--md-primary-fg-color);
+  }
+
+  .md-typeset .example-inline > .admonition-title,
+  .md-typeset .example-inline > summary {
+    background-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.1);
+  }
+  
+  .md-typeset .example-inline > .admonition-title::before,
+  .md-typeset .example-inline > summary::before {
+    background-color: var(--md-primary-fg-color);
+    -webkit-mask-image: var(--md-admonition-icon--polyframe);
+            mask-image: var(--md-admonition-icon--polyframe);
+  }
+  
+  .md-typeset .admonition.example-inline {
+    margin-top: -16px;
+    margin-left: -16px;
+    margin-right: -16px;
+    margin-bottom: -16px;
+    padding-bottom: 12px;;
+  }
+  
+  .md-typeset .admonition.example-inline .admonition-title {
+    margin-bottom: 12px;;
+  }
+
+  .md-typeset .admonition.example-block,
+  .md-typeset details.example-block {
+    border-color: var(--md-primary-fg-color);
+  }
+
+  .md-typeset .example-block > .admonition-title,
+  .md-typeset .example-block > summary {
+    background-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.1);
+  }
+
+  .md-typeset .example-block > .admonition-title::before,
+  .md-typeset .example-block > summary::before {
+    background-color: var(--md-primary-fg-color);
+    -webkit-mask-image: var(--md-admonition-icon--polyframe);
+            mask-image: var(--md-admonition-icon--polyframe);
+  }
+
+  .md-tooltip {
+    border-radius: 4px !important; /* match admonition */
+  }
+
+  /* otherwise it becomes 17.6px some times */
+  .md-tooltip__inner {
+    padding: 16px !important;
+  }
+
+  .md-typeset table img {
+    display: inline-block !important;
+  }
+
+/* math */
+  .katex-display {
+    margin: -16px 0 !important;
+  }
+
+  .arithmatex {
+    margin: 0 !important;
+  }
+
+/* grid customization */
+  .grid {
+    display: grid;
+    gap: 10px !important;    /* space between items */
+    align-items: start;   /* top-align like inline flow */
+  }
+
+  .grid3 {
+    grid-template-columns: repeat(auto-fit, minmax(18em, 1fr)) !important;
+  }
+
+  .grid4 {
+    grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)) !important;
+  }
+
+  .card {
+    /* looks like an inline box */
+    padding: 10px !important;
+  }
+
+  .grid-no-border {
+    gap: 4px !important;
+  }
+
+  .grid-no-border .card {
+    border: none !important;
+  }
+
+  .grid-center .card {
+    display: flex !important;
+    flex-direction: column !important; 
+    align-items: center !important;
+    padding-top: 10px !important;   
+    padding-bottom: 10px !important;   
+  }
+
+  .grid-authors .card img {
+    display: block;
+    margin: 0 auto;          /* centers the image only */
+    /* max-width: 100px; */
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    /* border-radius: 50%; */
+    margin-bottom: 5px;
+  }
+
+  .grid-authors .card a,
+  .grid-authors .card
+  {
+    text-align: center;      /* centers text separately */
+  }
+
+  .grid-long-logos {
+    align-items: center !important;   /* center vertically */
+  }
+
+  .grid-long-logos .card img {
+    max-height: 70px !important;
+  }
+
+  /* dark mode: white background for the logos, as some are dark on transparent */
+  [data-md-color-scheme="slate"] .grid-long-logos .card img {
+    background-color: #fff;
+    padding: 6px;
+    border-radius: 4px;
+  }
+
+  /* BibTeX copy toast */
+  .bibtex-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 2rem;
+    transform: translate(-50%, 1rem);
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.3rem;
+    background: var(--md-default-fg-color);
+    color: var(--md-default-bg-color);
+    font-size: 0.75rem;
+    box-shadow: var(--md-shadow-z2);
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .bibtex-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .bibtex-copy {
+    cursor: pointer;
+    color: var(--md-typeset-a-color);
+  }
+
+  .bibtex-copy:hover {
+    color: var(--md-accent-fg-color);
+  }
+
+  /* Image captions: 1.6x Material's default max-width (24rem) */
+  .md-typeset figcaption {
+    max-width: 38.4rem;
+  }
+
+  /* No hover tooltips on header icons (content.tooltips adds them) */
+  .md-header .md-tooltip {
+    display: none !important;
+  }
+
+
+/* links to the component reference */
+  .md-typeset a.clink code {
+    color: inherit;
+  }
+
+  .md-typeset a.clink:hover code {
+    color: var(--md-accent-fg-color);
+  }
+
+/* component reference, styled after McNeel.Owl / the RhinoCommon API site */
+  .md-typeset .ref-path {
+    font-size: 0.65rem;
+    color: var(--md-default-fg-color--light);
+    margin-bottom: 0.6rem;
+  }
+
+  .md-typeset h1 .ref-icon {
+    height: 1.4em;
+    vertical-align: -0.35em;
+    margin-right: 0.15em;
+  }
+
+  .md-typeset .ref-path + h1 {
+    color: var(--md-default-fg-color);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .md-typeset .ref-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.6rem;
+    font-size: 0.7rem;
+    color: var(--md-default-fg-color--light);
+  }
+
+  .md-typeset h2.ref-title {
+    scroll-margin-top: 5rem;
+  }
+
+  /* section titles of a component page: small red capitals */
+  .md-typeset .ref-description ~ h2.ref-title {
+    color: var(--md-primary-fg-color);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 1.6rem 0 0.6rem;
+  }
+
+  .md-typeset .ref-card {
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.4rem;
+    margin: 0.8rem 0;
+    font-size: 0.7rem;
+    overflow: hidden;
+  }
+
+  .md-typeset .ref-row {
+    display: grid;
+    grid-template-columns: 11rem 8rem minmax(0, 1fr);
+    gap: 0.2rem 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .md-typeset .ref-menu .ref-row {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .md-typeset .ref-row + .ref-row {
+    border-top: 1px solid var(--md-default-fg-color--lightest);
+  }
+
+  .md-typeset .ref-name {
+    font-weight: 700;
+  }
+
+  .md-typeset .ref-nick {
+    font-weight: 400;
+    color: var(--md-default-fg-color--light);
+  }
+
+  .md-typeset .ref-type {
+    font-family: var(--md-code-font-family);
+    font-size: 0.65rem;
+    line-height: 1.7;
+  }
+
+  .md-typeset .ref-access,
+  .md-typeset .ref-default {
+    color: var(--md-default-fg-color--light);
+  }
+
+  .md-typeset .ref-tag {
+    display: inline-block;
+    margin-left: 0.3rem;
+    padding: 0 0.35rem;
+    border-radius: 0.2rem;
+    font-size: 0.55rem;
+    line-height: 1.6;
+    font-weight: 700;
+    color: var(--md-primary-fg-color);
+    background-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.1);
+  }
+
+  .md-typeset .ref-text p {
+    margin: 0 0 0.2rem;
+  }
+
+  .md-typeset .ref-text ul {
+    margin: 0 0 0.2rem;
+  }
+
+  /* overview toolbar: one panel per tab, like the Grasshopper toolbar, wrapping onto more rows within the page
+     width; the panels of a row are aligned at the top */
+  .md-typeset .ref-overview {
+    margin: 1.2rem 0 2rem;
+  }
+
+  .md-typeset .ref-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.6rem 0.25rem;
+  }
+
+  /* zoom out / in, unfold all / fold all */
+  .md-typeset .ref-controls {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .md-typeset .ref-controls button {
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.2rem;
+    color: var(--md-default-fg-color--light);
+    cursor: pointer;
+  }
+
+  .md-typeset .ref-controls svg {
+    display: block;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: auto;
+    fill: currentColor;
+  }
+
+  .md-typeset .ref-controls button:hover {
+    border-color: var(--md-primary-fg-color);
+    color: var(--md-primary-fg-color);
+  }
+
+  .md-typeset .ref-controls button[hidden] {
+    display: none;
+  }
+
+  .md-typeset .ref-controls button:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* a tab: its panel, and under it its list when unfolded. The column is as wide as the wider of the two:
+     the panel keeps the width of its icons, the list starts at its left and may be wider. */
+  .md-typeset .ref-tab {
+    --tab-bg: linear-gradient(#f5f5f5, #e3e3e3);
+    --tab-border: #b5b5b5;
+    --tab-line: #c6c6c6;
+    --tab-text: rgba(0, 0, 0, 0.87);
+    --tab-hover: #c6d2de;
+    display: grid;
+    grid-template-columns: max-content;
+    align-items: start;
+    row-gap: 0.25rem;
+    scroll-margin: 5rem 1rem;
+  }
+
+  /* a panel as in Grasshopper: light grey, with the tab name on a black bar at the bottom */
+  .md-typeset .ref-panel {
+    justify-self: start;
+    border: 1px solid var(--tab-border);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    background: var(--tab-bg);
+  }
+
+  .md-typeset .ref-zones {
+    display: flex;
+    padding: 0.2rem 0.1rem;
+  }
+
+  /* one section: two rows, filled from top to bottom, then left to right */
+  .md-typeset .ref-zone {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    align-content: start;
+    gap: 0.1rem;
+    padding: 0 0.2rem;
+  }
+
+  /* vertical line between sections */
+  .md-typeset .ref-zone + .ref-zone {
+    border-left: 1px solid var(--tab-line);
+  }
+
+  .md-typeset .ref-zone a {
+    display: block;
+    padding: 0.15rem;
+    border-radius: 0.2rem;
+    line-height: 0;
+  }
+
+  /* hover: a blue grey background, on the icons and on the rows of the lists */
+  .md-typeset .ref-zone a:hover,
+  .md-typeset .ref-drop-zone a:hover {
+    background-color: var(--tab-hover);
+  }
+
+  .md-typeset .ref-zone img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /* the tab name; it opens and closes the list */
+  .md-typeset .ref-label {
+    display: block;
+    width: 0;
+    min-width: 100%;
+    padding: 0.1rem 0.15rem;
+    background: linear-gradient(#4d4d4d, #1c1c1c);
+    font: inherit;
+    font-size: 0.6rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* the list of a tab: a separate panel under it, one or two columns (set by the script) filled row by row */
+  .md-typeset .ref-drop {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--tab-border);
+    border-radius: 0.25rem;
+    background: var(--tab-bg);
+    font-size: 0.65rem;
+  }
+
+  .md-typeset .ref-drop[hidden] {
+    display: none;
+  }
+
+  .md-typeset .ref-drop-zone {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 1), minmax(max-content, 1fr));
+    column-gap: 1rem;
+    padding: 0.3rem 0;
+  }
+
+  /* horizontal line between sections, inside the padding, so it does not reach the edges */
+  .md-typeset .ref-drop-zone + .ref-drop-zone {
+    border-top: 1px solid var(--tab-line);
+  }
+
+  .md-typeset .ref-drop-zone a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 1.5rem;
+    /* room around the hover background, without moving the rows */
+    margin: 0 -0.3rem;
+    padding: 0 0.3rem;
+    border-radius: 0.2rem;
+    white-space: nowrap;
+    color: var(--tab-text);
+  }
+
+  .md-typeset .ref-drop-zone img {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  /* diagram of the overview: a picture with a link over each component icon (positions in % of the picture) */
+  /* at most the width of the content on a page with the left sidebar */
+  .md-typeset .ref-diagram {
+    position: relative;
+    max-width: 46.9rem;
+    margin: 1rem auto 2rem;
+  }
+
+  .md-typeset .ref-diagram img {
+    display: block;
+    width: 100%;
+  }
+
+  .md-typeset .ref-diagram a {
+    position: absolute;
+    border-radius: 0.15rem;
+  }
+
+  /* the blue grey of the toolbar hover, multiplied so that the icon stays visible */
+  .md-typeset .ref-diagram a:hover {
+    background-color: #c6d2de;
+    mix-blend-mode: multiply;
+  }
+
+  /* tooltip of the overview, outside the zoomed toolbar */
+  .ref-tip {
+    position: absolute;
+    z-index: 10;
+    max-width: 20rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.2rem;
+    background-color: var(--md-default-bg-color);
+    box-shadow: var(--md-shadow-z2);
+    font-size: 0.65rem;
+    line-height: 1.5;
+    color: var(--md-default-fg-color);
+    pointer-events: none;
+  }
+
+  .ref-tip[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 44.9em) {
+    .md-typeset .ref-card .ref-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+/* dark mode: rounded grey background for the component icons, as their outlines are black */
+  [data-md-color-scheme="slate"] .md-typeset :is(img.cin, img.si, img.ref-icon) {
+    --icon-bg: #b4b7bf;
+    background-color: var(--icon-bg);
+    border-radius: 0.15em;
+    /* extends the background without moving the text */
+    box-shadow: 0 0 0 0.1em var(--icon-bg);
+  }
+
+  [data-md-color-scheme="slate"] .md-typeset img.si {
+    margin-right: 0.25em;
+  }
+
+/* dark mode: the toolbar panels take the grey of the icon backgrounds as a whole, instead of one per icon */
+  [data-md-color-scheme="slate"] .md-typeset .ref-tab {
+    --tab-bg: #b4b7bf;
+    --tab-border: #b4b7bf;
+    --tab-line: rgba(0, 0, 0, 0.2);
+    --tab-hover: #9eacbc;
+  }
+
+/* PolyFrame blue, for "primary: custom" and "accent: custom" in mkdocs.yml */
+  [data-md-color-primary="custom"] {
+    --md-primary-fg-color: rgb(var(--primary-r), var(--primary-g), var(--primary-b));
+    --md-primary-fg-color--light: #3b7bd0;
+    --md-primary-fg-color--dark: #033b85;
+    --md-primary-bg-color: #fff;
+    --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+    --md-typeset-a-color: var(--md-primary-fg-color);
+  }
+
+  [data-md-color-accent="custom"] {
+    --md-accent-fg-color: #2f7de0;
+    --md-accent-fg-color--transparent: rgba(47, 125, 224, 0.1);
+    --md-accent-bg-color: #fff;
+    --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+  }
+
+/* dark mode: a lighter blue for the text, as the blue of the header is too dark on the dark background */
+  [data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+    --md-typeset-a-color: #7fb0f5;
+  }
+
+  [data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+    --md-accent-fg-color: #a9cbfa;
+  }
+
+  [data-md-color-scheme="slate"] .md-typeset .ref-description ~ h2.ref-title,
+  [data-md-color-scheme="slate"] .md-typeset .ref-tag {
+    color: var(--md-typeset-a-color);
+  }
+
+/* team: four columns as on the Ovenbird site, also when there are fewer people */
+  .grid-authors {
+    grid-template-columns: repeat(auto-fill, minmax(max(11em, 22%), 1fr)) !important;
+  }
+
+/* dark mode: lighter outline button */
+  [data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary, :focus, :hover) {
+    color: var(--md-typeset-a-color);
+  }
+
+/* dark mode: lighter icon of the example boxes */
+  [data-md-color-scheme="slate"] .md-typeset :is(.example-inline, .example-block) > :is(.admonition-title, summary)::before {
+    background-color: var(--md-typeset-a-color);
+  }
