@@ -3767,13 +3767,13 @@
 <h1 id="modify-gdof"><img src="../../components/ModifyGDoF.png" class="ref-icon" alt=""> Modify GDoF<a class="headerlink" href="#modify-gdof" title="Permanent link">&para;</a></h1>
 <div class="ref-meta"><span>Nickname <code>Modify GDoF</code></span><span>Location <code>Numerical</code>, section 2</span></div>
 
-<div class="ref-description"><p>Generate a new form or force diagram from an algebraic PFoam (APF) by choosing the weight of each geometric degree of freedom. The edge lengths are the weighted sum of the basis from Calculate GDoF. All edges keep their directions, and existing constraints are kept.</p></div>
+<div class="ref-description"><p>Generate a new form or force diagram from an algebraic PFoam (APF) by choosing the weight of each geometric degree of freedom. The edge lengths are the weighted sum of the basis of the solutions. All edges keep their directions, and existing constraints are kept.</p></div>
 
 <h2 id="input" class="ref-title">Input<a class="headerlink" href="#input" title="Permanent link">&para;</a></h2>
 
 <div class="ref-card">
 <div class="ref-row"><div class="ref-name">Algebraic Solution <span class="ref-nick">(APF)</span></div><div class="ref-type"><a href="../basic-param/algebraicpfoam.html">AlgebraicPFoam</a></div><div class="ref-text"><p>Algebraic form or force diagram, usually from Algebraic Dual</p></div></div>
-<div class="ref-row"><div class="ref-name">Weights <span class="ref-nick">(W)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Weights of the basis, one per geometric degree of freedom, in the order of Basis (B) of Calculate GDoF. They are not the lengths of the independent edges</p></div></div>
+<div class="ref-row"><div class="ref-name">Weights <span class="ref-nick">(W)</span></div><div class="ref-type">Number <span class="ref-access">list</span></div><div class="ref-text"><p>Weights of the basis, one per geometric degree of freedom. They are not the lengths of the independent edges</p></div></div>
 </div>
 
 <h2 id="output" class="ref-title">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
